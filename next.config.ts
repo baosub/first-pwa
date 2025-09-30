@@ -1,7 +1,16 @@
 import type { NextConfig } from "next";
+import createNextPWA from "next-pwa";
+
+const withPWA = createNextPWA({
+  dest: "public",
+  register: true,
+  skipWaiting: true,
+});
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  reactStrictMode: true,
+  // 👈 ya no pongas experimental.appDir
 };
 
-export default nextConfig;
+export default withPWA(nextConfig);
+
